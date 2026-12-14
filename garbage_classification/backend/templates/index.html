@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}垃圾分类识别系统{% endblock %}
+
+{% block nav_home %}active{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/static/images/hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 120px 0;
+    }
+    .feature-icon {
+        font-size: 40px;
+        margin-bottom: 20px;
+        color: #28a745;
+    }
+    .garbage-category {
+        margin-bottom: 30px;
+        transition: transform 0.3s ease;
+    }
+    .garbage-category:hover {
+        transform: translateY(-10px);
+    }
+    .footer {
+        background-color: #212529;
+        color: white;
+        padding: 50px 0 20px;
+        margin-top: 50px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">基于 YOLOv8 的垃圾分类识别系统</h1>
+        <p class="lead mb-5">使用摄像头实时识别垃圾类别，助力环保，共建绿色家园</p>
+        <a href="/detect" class="btn btn-success btn-lg px-5 py-3">开始识别</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row text-center mb-5">
+        <div class="col-lg-4 mb-4">
+            <div class="feature-icon">
+                <i class="bi bi-camera"></i>
+            </div>
+            <h3>简单易用</h3>
+            <p>打开网页摄像头，系统实时定位并识别垃圾类别</p>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="feature-icon">
+                <i class="bi bi-lightning-charge"></i>
+            </div>
+            <h3>快速准确</h3>
+            <p>基于 YOLOv8 四分类检测模型，兼顾识别速度与准确率</p>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="feature-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <h3>历史记录</h3>
+            <p>保存识别历史记录，随时查看和管理您的分类结果</p>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <h2 class="text-center mb-5">垃圾分类指南</h2>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3">
+            <div class="garbage-category card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-recycle text-primary" style="font-size: 48px;"></i>
+                    <h4 class="mt-3">可回收物</h4>
+                    <p>包括纸类、塑料、玻璃、金属和织物等适宜回收和可循环利用的物品</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="garbage-category card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-radioactive text-danger" style="font-size: 48px;"></i>
+                    <h4 class="mt-3">有害垃圾</h4>
+                    <p>包括废电池、废灯管、废药品、废油漆等对人体健康或自然环境造成直接或潜在危害的物品</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="garbage-category card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-egg-fried text-success" style="font-size: 48px;"></i>
+                    <h4 class="mt-3">厨余垃圾</h4>
+                    <p>包括剩菜剩饭、骨头、菜根菜叶、果皮等易腐烂的生物质生活废弃物</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="garbage-category card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-trash text-secondary" style="font-size: 48px;"></i>
+                    <h4 class="mt-3">其他垃圾</h4>
+                    <p>包括除可回收物、有害垃圾、厨余垃圾以外的其他难以回收的废弃物</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

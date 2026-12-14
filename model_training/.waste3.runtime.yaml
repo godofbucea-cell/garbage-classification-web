@@ -1,0 +1,9 @@
+path: model_training/merged_dataset
+train: train/images
+val: val/images
+nc: 4
+names:
+  0: youhai
+  1: khs
+  2: chuyu
+  3: qita

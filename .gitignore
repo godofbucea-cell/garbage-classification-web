@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+garbage_classification_frontend/dist/
+instance/
+*.db
+*.sqlite
+*.sqlite3
+uploads/*
+!uploads/.gitkeep
+garbage_classification/backend/uploads/*
+!garbage_classification/backend/uploads/.gitkeep
+garbage_classification/backend/uploads/results/*
+!garbage_classification/backend/uploads/results/.gitkeep
+model_training/merged_dataset/
+model_training/raw_datasets/
+# 训练输出；保留仓库中的 model_training/runs/
+!model_training/runs/
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
