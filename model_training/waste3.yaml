@@ -1,0 +1,14 @@
+# 融合后的四分类垃圾检测数据集
+# train.py 会在运行时把此路径转换为绝对路径，因此可从任意目录启动。
+path: merged_dataset
+train: train/images
+val: val/images
+
+nc: 4
+names:
+  0: youhai
+  1: khs
+  2: chuyu
+  3: qita
+
+# 中文名称: 有害垃圾, 可回收垃圾, 厨余垃圾, 其他垃圾

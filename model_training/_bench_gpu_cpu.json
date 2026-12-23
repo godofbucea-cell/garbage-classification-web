@@ -1,0 +1,72 @@
+{
+  "env": {
+    "python": "3.11.9",
+    "torch": "2.5.1+cu124",
+    "cuda_build": "12.4",
+    "cuda_available": true,
+    "cpu": "Intel Core i9-14900HX (24C/32T)",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "vram_gb": 8.0,
+    "compute_capability": "8.9",
+    "nvidia_driver": "566.14"
+  },
+  "protocol": {
+    "model": "YOLOv8n",
+    "imgsz": 640,
+    "batch": 8,
+    "epochs": 1,
+    "fraction": 0.03,
+    "note": "同配置短训对比；全量 40 轮为按比例粗估，非实际全量 CPU 训练"
+  },
+  "gpu_run": {
+    "device": "0",
+    "epochs": 1,
+    "fraction": 0.03,
+    "batch": 8,
+    "elapsed_sec": 95.6,
+    "sec_per_epoch": 95.6,
+    "metrics": {
+      "map50": 0.05458414891601497,
+      "map50_95": 0.026833250614584574,
+      "precision": 0.011586439586714061,
+      "recall": 0.6377940583503164
+    }
+  },
+  "cpu_run": {
+    "device": "cpu",
+    "epochs": 1,
+    "fraction": 0.03,
+    "batch": 8,
+    "elapsed_sec": 393.6,
+    "sec_per_epoch": 393.6,
+    "metrics": {
+      "map50": 0.059067736348132845,
+      "map50_95": 0.028346550898304713,
+      "precision": 0.008657551768503585,
+      "recall": 0.6520629226344529
+    }
+  },
+  "speedup_x": 4.12,
+  "estimate_full_40ep_hours": {
+    "gpu": 35.41,
+    "cpu": 145.78
+  },
+  "reference_full_gpu_metrics": {
+    "source": "runs/detect/waste4class (device=auto, amp=true, 40 epochs)",
+    "map50": 0.7585,
+    "map50_95": 0.5278,
+    "precision": 0.7815,
+    "recall": 0.6622
+  },
+  "derived": {
+    "train_only_hours_gpu": 0.007,
+    "train_only_hours_cpu": 0.077,
+    "train_speedup_x": 11.0,
+    "infer_ms_gpu": 1.3,
+    "infer_ms_cpu": 36.6,
+    "infer_speedup_x": 28.2,
+    "wall_sec_gpu": 95.6,
+    "wall_sec_cpu": 393.6,
+    "wall_speedup_x": 4.12
+  }
+}
