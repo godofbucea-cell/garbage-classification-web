@@ -23,7 +23,19 @@
 
 > **English:** A browser-based waste classification platform. The Vue 3 frontend streams camera frames to a Flask backend, where an Ultralytics **YOLOv8n** detector localizes and classifies waste into four categories (hazardous, recyclable, kitchen, other). Includes JWT authentication, recognition history, an admin dashboard, training scripts, training curves and trained weights.
 
-![平台界面](media/demo_screenshot.jpg)
+## 🖼️ 项目展示与效果截图
+
+### Web 识别检测界面
+
+![垃圾分类 Web 识别检测界面](media/demo_screenshot.jpg)
+
+### YOLO26m 验证集检测效果
+
+![YOLO26m 验证集检测效果](docs/assets/yolo26m_val_pred.jpg)
+
+### 四分类数据集示例
+
+![有害垃圾、可回收垃圾、厨余垃圾与其他垃圾数据集示例](garbage_classification_frontend/src/assets/dataset-four-class.jpg)
 
 ## 🚀 核心亮点
 
@@ -95,6 +107,7 @@ YOLO26n 延迟更低，适合边缘硬件端；YOLO26m 在更严格的 mAP@0.5:0
 
 ```text
 .
+├── docs/assets/              # 项目展示与效果截图
 ├── garbage_classification/backend/     # Flask 后端：路由、数据模型、JWT、YOLOv8 推理服务
 ├── garbage_classification_frontend/    # Vue 3 前端：摄像头识别、历史、管理后台
 ├── model_training/                     # 数据融合、标注校验、训练脚本
