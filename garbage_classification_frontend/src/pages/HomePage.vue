@@ -3,7 +3,7 @@
     <!-- 英雄 Header -->
     <div class="hero-section">
       <div class="hero-content d-flex flex-column align-items-center">
-        <h1 v-reveal class="hero-title text-center hero-fade-in anim-delay-2">🗑️ 基于 YOLOv8 的垃圾分类识别系统</h1>
+        <h1 v-reveal class="hero-title text-center hero-fade-in anim-delay-2">🗑️ 基于 YOLO26m 的垃圾分类识别系统</h1>
         <p v-reveal class="hero-subtitle text-center hero-fade-in anim-delay-3">打开摄像头，实时识别四类垃圾</p>
         <p v-reveal class="hero-description text-center hero-fade-in anim-delay-4">使用深度学习和计算机视觉技术，让垃圾分类变得简单高效</p>
         <div v-reveal class="hero-fade-in">

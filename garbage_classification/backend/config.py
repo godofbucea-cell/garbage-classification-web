@@ -6,22 +6,22 @@ from pathlib import Path
 class Config:
     """
     统一管理配置（论文里也好写）：
-    - 路径（项目根、YOLOv8 权重、uploads、db）
+    - 路径（项目根、YOLO26m 权重、uploads、db）
     - Flask/SQLAlchemy 配置
     """
 
     FILE = Path(__file__).resolve()
 
     # config.py 位于 <project>/garbage_classification/backend/。
-    # 不再通过旧 YOLOv5 目录反推根路径，避免模型迁移后仍被旧目录绑定。
+    # 由当前文件位置推导项目根路径。
     ROOT = FILE.parents[2]
     BASE_DIR = FILE.parent  # backend/
 
-    # YOLOv8 四分类检测模型。可在部署时通过环境变量热替换权重。
+    # YOLO26m 四分类检测模型。可在部署时通过环境变量 YOLO_MODEL_PATH 替换权重。
     MODEL_TRAINING_DIR = ROOT / 'model_training'
     YOLO_MODEL_PATH = Path(os.environ.get(
         'YOLO_MODEL_PATH',
-        MODEL_TRAINING_DIR / 'runs' / 'detect' / 'waste4class' / 'weights' / 'best.pt'
+        MODEL_TRAINING_DIR / 'runs' / 'detect' / 'waste4class_26m' / 'weights' / 'best.pt'
     )).resolve()
     YOLO_CONFIDENCE = float(os.environ.get('YOLO_CONFIDENCE', '0.20'))
     YOLO_IOU = float(os.environ.get('YOLO_IOU', '0.60'))

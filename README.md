@@ -179,7 +179,8 @@ yolo detect predict model=model_training/runs/detect/waste4class_26m/weights/bes
 ├── docs/assets/                        # YOLO26m 验证集检测效果
 ├── garbage_classification/backend/     # Flask 后端：路由、数据模型、JWT、YOLO26m 推理服务
 ├── garbage_classification_frontend/    # Vue 3 前端：摄像头识别、历史、管理后台
-├── model_training/                     # 数据集融合、标注校验与模型训练
+├── model_training/                     # YOLO26m 数据质检、人工复核与训练脚本
+├── legacy/                             # 旧版训练脚本、旧权重与旧训练结果（对照组）
 ├── media/                              # Web 识别界面截图
 ├── requirements.txt                    # Web 服务依赖
 └── README.md

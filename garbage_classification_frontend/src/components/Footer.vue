@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col-md-6 mb-4">
           <h5>垃圾分类识别系统</h5>
-          <p>基于 YOLOv8 的摄像头垃圾识别系统，自动保存稳定识别事件与检测快照。</p>
+          <p>基于 YOLO26m 的摄像头垃圾识别系统，自动保存稳定识别事件与检测快照。</p>
         </div>
         <div class="col-md-3 mb-4">
           <h5>链接</h5>

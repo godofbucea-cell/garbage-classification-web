@@ -3,7 +3,7 @@
     <!-- Hero Section -->
     <PageHero
       title="关于项目"
-      subtitle="基于 YOLOv8 的四分类垃圾检测系统"
+      subtitle="基于 YOLO26m 的四分类垃圾检测系统"
       ctaText="开始了解"
       ctaLink="#project-overview"
     />
@@ -19,7 +19,7 @@
             </div>
             <div class="overview-text">
               <p>
-                本系统采用训练完成的 YOLOv8 目标检测模型，对摄像头画面中的垃圾进行定位与四分类识别。连续帧结果稳定后，系统会自动保存快照和检测记录，为正确分类提供直观、可追溯的指引。
+                本系统采用训练完成的 YOLO26m 目标检测模型，对摄像头画面中的垃圾进行定位与四分类识别。连续帧结果稳定后，系统会自动保存快照和检测记录，为正确分类提供直观、可追溯的指引。
               </p>
             </div>
           </div>
@@ -45,11 +45,11 @@
         <div class="about-guide-card tech-card">
           <div class="about-card-content tech-split">
             <div class="tech-image">
-              <img src="@/assets/training-metrics.jpg" alt="YOLOv8 训练曲线、PR 曲线与归一化混淆矩阵" />
+              <img src="@/assets/training-metrics.jpg" alt="YOLO26m 训练曲线、PR 曲线与归一化混淆矩阵" />
             </div>
             <div class="tech-text">
               <p>
-                系统采用现代化的全栈技术架构构建。后端基于 Flask、SQLAlchemy 与 Ultralytics YOLOv8，前端使用 Vue 3、Vite 和 Bootstrap 5，数据层继续使用 SQLite。训练数据融合、YOLO 标注、训练脚本、模型权重和训练结果均已纳入项目，便于复现与迭代。
+                系统采用现代化的全栈技术架构构建。后端基于 Flask、SQLAlchemy 与 Ultralytics YOLO26m，前端使用 Vue 3、Vite 和 Bootstrap 5，数据层继续使用 SQLite。训练数据融合、YOLO 标注、训练脚本、模型权重和训练结果均已纳入项目，便于复现与迭代。
               </p>
             </div>
           </div>

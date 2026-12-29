@@ -1,4 +1,4 @@
-"""YOLOv8 四分类垃圾检测服务。
+"""YOLO26m 四分类垃圾检测服务。
 
 本模块只负责模型加载、推理、结果绘制和实时记录去重，不包含任何桌面 UI。
 """
@@ -32,7 +32,7 @@ CATEGORY_COLORS = {
 
 
 class YoloService:
-    """Thread-safe wrapper around the migrated Ultralytics YOLOv8 model."""
+    """Thread-safe wrapper around the migrated Ultralytics YOLO26m model."""
 
     def __init__(
         self,
@@ -51,7 +51,7 @@ class YoloService:
         self.record_cooldown = max(0.0, float(record_cooldown))
 
         if not self.model_path.is_file():
-            raise FileNotFoundError(f"未找到 YOLOv8 模型权重: {self.model_path}")
+            raise FileNotFoundError(f"未找到 YOLO26m 模型权重: {self.model_path}")
 
         # Ultralytics 会在导入期创建 settings.json。将其限定在项目目录，
         # 避免服务器账户或受限环境无法写入用户配置目录。
@@ -82,9 +82,9 @@ class YoloService:
         self._record_lock = threading.Lock()
         self._record_states = {}
 
-        print(f"YOLOv8 模型文件: {self.model_path}")
-        print(f"YOLOv8 推理设备: {self.device_name}")
-        print(f"YOLOv8 类别: {self.model_names}")
+        print(f"YOLO26m 模型文件: {self.model_path}")
+        print(f"YOLO26m 推理设备: {self.device_name}")
+        print(f"YOLO26m 类别: {self.model_names}")
 
     @staticmethod
     def _normalize_model_names(names):

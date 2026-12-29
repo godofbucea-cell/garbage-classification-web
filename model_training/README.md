@@ -1,42 +1,42 @@
-# YOLOv8 四分类模型训练资产
+# YOLO26m 数据质检与模型训练
 
-此目录从原 `源代码` 项目迁移而来，不包含 PyQt 界面。网页后端默认加载：
+本目录保存网页服务端 YOLO26m 的数据质检与训练脚本。旧版训练脚本、旧权重与旧训练结果保存在 [legacy/model_training/](../legacy/model_training/) 中，作为对照组。
 
-`runs/detect/waste4class/weights/best.pt`
+| 文件 | 用途 |
+|---|---|
+| audit_dataset.py | 标注静态规则审计与感知哈希（dHash）近重复、跨集泄露检查 |
+| clean_dataset.py | 按审计结果生成清洗后的数据集副本，不改动原始数据 |
+| review_server.py | 本地 Web 人工复核台，逐张确认全图大框样本（保留、只删大框或删除整图） |
+| train_v2.py | YOLO26m 训练与评估：少数类 4× 过采样、AMP 混合精度、余弦退火学习率，并输出诊断图与 metrics.json |
 
 类别顺序固定为：
 
 | ID | 模型标签 | 网页显示 |
 |---:|---|---|
-| 0 | `youhai` | 有害垃圾 |
-| 1 | `khs` | 可回收垃圾 |
-| 2 | `chuyu` | 厨余垃圾 |
-| 3 | `qita` | 其他垃圾 |
+| 0 | youhai | 有害垃圾 |
+| 1 | khs | 可回收垃圾 |
+| 2 | chuyu | 厨余垃圾 |
+| 3 | qita | 其他垃圾 |
 
-## 已迁移内容
+## 训练
 
-- `merged_dataset/`：13,217 张图片及一一对应的 YOLO 标签。
-- `raw_datasets/`、`yolo垃圾分类数据集/`、`部分数据集/`：可用于重新融合的原始与本地数据。
-- `merge_dataset.py`：支持联网融合，也支持 `--offline` 使用本地缓存。
-- `validate_annotations.py`：校验图片与标签配对、类别和坐标范围。
-- `preview_annotations.py`：抽样渲染检测框，供人工检查标注。
-- `train.py`：以迁移的 `pretrained/yolov8n.pt` 为初始权重训练。
-- `runs/detect/waste4class/`：原训练指标、图表、最佳和最后一轮权重。
+准备包含 train/images、train/labels、val/images 和 val/labels 的清洗后四分类数据集，从仓库根目录执行：
 
-## 常用命令
-
-从项目根目录执行：
-
-```powershell
-python .\model_training\validate_annotations.py
-python .\model_training\preview_annotations.py --split val --count 20
-python .\model_training\merge_dataset.py --repair-only
-python .\model_training\merge_dataset.py --offline
-python .\model_training\train.py --epochs 40 --batch 8
+```
+python model_training/audit_dataset.py --data-root runs/fulltrain_data --out runs/audit_v1 --stage static
+python model_training/clean_dataset.py
+python model_training/review_server.py
+python model_training/train_v2.py --data-root runs/clean_data_v1 --model yolo26m.pt --epochs 50 --batch 8 --name web_clean50_26m
 ```
 
-`merge_dataset.py` 会重建 `merged_dataset/`，只有在需要重新融合数据时才运行。
+train_v2.py 默认使用 yolo26m.pt、50 轮、batch 8，输出目录为 model_training/runs/web_clean50_26m/，最佳权重位于其中的 fit/weights/best.pt。
 
-## 数据风险
+## 接入后端
 
-现有训练框数量分布不均衡。有害垃圾和其他垃圾样本显著少于可回收垃圾、厨余垃圾。继续训练前应优先补充少数类并复核其标注，否则总体 mAP 可能掩盖少数类召回不足。
+后端默认加载：
+
+```
+model_training/runs/detect/waste4class_26m/weights/best.pt
+```
+
+将训练得到的最佳权重复制到该路径，或通过环境变量 YOLO_MODEL_PATH 指向实际权重文件。训练数据集与 YOLO26m 权重未包含在仓库中。

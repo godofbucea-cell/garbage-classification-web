@@ -53,7 +53,7 @@ def create_app():
     os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'realtime'), exist_ok=True)
     os.makedirs(os.path.join(app.config['BACKEND_DIR'], 'instance'), exist_ok=True)
 
-    # 加载迁移后的 YOLOv8 四分类检测模型，routes 通过 app.extensions 使用。
+    # 加载 YOLO26m 四分类检测模型，routes 通过 app.extensions 使用。
     app.extensions['yolo'] = YoloService(
         model_path=Config.YOLO_MODEL_PATH,
         project_root=Config.ROOT,
